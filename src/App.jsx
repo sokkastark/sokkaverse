@@ -14,6 +14,95 @@ import SokkaLab from './universes/SokkaLab';
 
 import './App.css';
 
+const terminalPrompt = "System Ready. Ask anything about Sokkanathan (Sokka Stark):";
+
+const sokkaKnowledge = {
+    identity: [
+        "Sokkanathan, also known as Sokka Stark, is the creator of Sokkaverse.",
+        "He combines design, storytelling, film-making, and technical experimentation into one creative identity.",
+    ],
+    work: [
+        "Sokka's core zones in this universe are Design Studio, Cinematic Mind, Soul & Logic, Learner Terminal, and Sokka Lab.",
+        "His work style blends visual design, product thinking, and narrative communication.",
+    ],
+    personality: [
+        "Sokka values curiosity, continuous learning, and expressive storytelling.",
+        "He approaches projects with both structure (logic) and emotion (soul).",
+    ],
+    contact: [
+        "You can ask for Sokka's background, skills, goals, design approach, film interests, or ongoing projects.",
+    ],
+};
+
+const isAboutSokka = (query) => {
+    const scopeKeywords = [
+        'sokka',
+        'sokkanathan',
+        'stark',
+        'you',
+        'your',
+        'design',
+        'film',
+        'lab',
+        'learning',
+        'story',
+        'career',
+        'goal',
+        'skill',
+        'project',
+        'portfolio',
+        'why are you',
+    ];
+
+    return scopeKeywords.some((keyword) => query.includes(keyword));
+};
+
+const generateSokkaResponse = (input) => {
+    const query = input.toLowerCase();
+
+    if (!query) {
+        return "Ask me anything about Sokkanathan (Sokka Stark) — his story, work, skills, or vision.";
+    }
+
+    if (!isAboutSokka(query)) {
+        return "I’m focused on Sokkanathan (Sokka Stark). Please ask me about his background, skills, projects, design work, film work, or goals.";
+    }
+
+    if (query.includes('who are you') || query.includes('about you') || query.includes('who is sokka')) {
+        return sokkaKnowledge.identity.join(' ');
+    }
+
+    if (query.includes('what do you do') || query.includes('work') || query.includes('project') || query.includes('portfolio')) {
+        return sokkaKnowledge.work.join(' ');
+    }
+
+    if (query.includes('personality') || query.includes('mindset') || query.includes('why') || query.includes('soul')) {
+        return sokkaKnowledge.personality.join(' ');
+    }
+
+    if (query.includes('contact') || query.includes('reach') || query.includes('connect')) {
+        return sokkaKnowledge.contact.join(' ');
+    }
+
+    if (query.includes('design')) {
+        return "Sokka's design approach is user-centered and system-driven. In Design Studio, he showcases structured thinking, rationale, and execution-focused creativity.";
+    }
+
+    if (query.includes('film') || query.includes('cinematic') || query.includes('video') || query.includes('photography')) {
+        return "In Cinematic Mind, Sokka explores photography, videography, and storytelling direction. He treats visual media as narrative craft — from frame composition to concept-level vision.";
+    }
+
+    if (query.includes('code') || query.includes('learn') || query.includes('terminal')) {
+        return "Learner Terminal represents Sokka's builder mindset — continuous learning, experimentation, and applying technical knowledge to creative ideas.";
+    }
+
+    if (query.includes('lab') || query.includes('research') || query.includes('experiment')) {
+        return "Sokka Lab is his experimentation zone for deep dives, prototypes, and idea validation.";
+    }
+
+    return "Great question. I can answer that in the context of Sokkanathan (Sokka Stark). Ask about his journey, design work, film-making, learning path, or future goals.";
+};
+
 // TypingLine and TerminalLoader components remain unchanged here
 const TypingLine = ({ text, speed = 45, onComplete, withCursor = false }) => {
     const [displayed, setDisplayed] = useState('');
@@ -93,7 +182,7 @@ function AppContent() {
         } else if (step === 1) {
             timer = setTimeout(() => setStep(2), 6000);
         } else if (step === 2) {
-            timer = setTimeout(() => setStep(3), "System Ready. Input your query / Ask anything about Sokka / Why are you here?:".length * 45 + 500);
+            timer = setTimeout(() => setStep(3), terminalPrompt.length * 45 + 500);
         } else if (step === 3) {
             setStep(4);
         }
@@ -102,12 +191,13 @@ function AppContent() {
 
     const handleCommand = (event) => {
         if (event.key === 'Enter') {
-            const inputCommand = command.trim().toLowerCase();
+            const inputCommand = command.trim();
+            const response = generateSokkaResponse(inputCommand);
 
             setTerminalOutput(prevOutput => [
                 ...prevOutput,
                 `>> ${command}`,
-                `Command '${inputCommand}' received. Processing...`
+                response
             ]);
             setCommand('');
         }
@@ -157,7 +247,7 @@ function AppContent() {
                             {step >= 1 && (<TerminalLoader duration={6} />)}
                             {step >= 2 && (
                                 <TypingLine
-                                    text="System Ready. Input your query / Ask anything about Sokka / Why are you here?:"
+                                    text={terminalPrompt}
                                     speed={45}
                                     withCursor={true}
                                 />
