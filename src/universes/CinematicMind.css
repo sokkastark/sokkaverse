@@ -1,0 +1,110 @@
+.cinematic-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  background: #0a0a0a;
+  font-family: "Courier New", monospace;
+}
+
+/* Horizontal scroll area */
+.cinematic-reel {
+  display: flex;
+  flex-direction: row;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  width: 100vw;
+  height: 100vh;
+  scroll-behavior: smooth;
+}
+
+.scene {
+  flex: 0 0 100vw;
+  height: 100vh;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.scene h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.scene-frame {
+  background: linear-gradient(to bottom, #000000, #222);
+}
+
+.scene-sequence {
+  background: linear-gradient(to bottom, #1a1a1a, #333);
+}
+
+.scene-vision {
+  background: linear-gradient(to bottom, #222, #111);
+}
+
+/* Parallax background layers */
+.parallax-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200vw;
+  height: 100vh;
+  background-repeat: repeat-x;
+  background-size: cover;
+  z-index: -1;
+  will-change: transform;
+  opacity: 0.4;
+}
+
+.bg {
+  background-image: url("/parallax-bg1.png");
+}
+
+.mid {
+  background-image: url("/parallax-bg2.png");
+}
+
+.front {
+  background-image: url("/parallax-bg3.png");
+}
+
+/* Overlay HUD */
+.director-overlay {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  font-size: 1rem;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+.overlay-label {
+  color: #ffdd55;
+  font-weight: bold;
+}
+
+.overlay-text {
+  color: #ccc;
+}
+
+/* Back Button */
+.cinematic-back-btn {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  z-index: 20;
+}
