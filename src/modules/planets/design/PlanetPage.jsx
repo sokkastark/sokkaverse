@@ -8,9 +8,9 @@ import {
   designTerminalContent,
   initialOpenFolders,
   projectData,
-} from './DesignData';
+} from './data/content';
 
-const DesignPage = () => {
+const PlanetPage = () => {
   const navigate = useNavigate();
   const [activeProject, setActiveProject] = useState('readme');
   const [openFolders, setOpenFolders] = useState(initialOpenFolders);
@@ -120,7 +120,7 @@ const DesignPage = () => {
                 whileHover={{ backgroundColor: '#333' }}
               >
                 {project.type === 'folder' && (
-                  <span className={`folder-icon ${openFolders[project.id] ? 'open' : ''}`}>â–¶ </span>
+                  <span className={`folder-icon ${openFolders[project.id] ? 'open' : ''}`}>{'\u25BE '}</span>
                 )}
                 {project.name}
               </motion.div>
@@ -129,7 +129,7 @@ const DesignPage = () => {
         </div>
         <div className="sidebar-footer">
           <button className="back-to-galaxy-btn" onClick={() => navigate('/')}>
-            â† Back to Galaxy
+            {'\u2190 Back to Galaxy'}
           </button>
         </div>
       </div>
@@ -161,4 +161,4 @@ const DesignPage = () => {
   );
 };
 
-export default DesignPage;
+export default PlanetPage;

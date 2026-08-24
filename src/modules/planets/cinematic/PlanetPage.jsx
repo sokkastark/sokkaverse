@@ -2,11 +2,11 @@ import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
-import FilmStripGallery from '../../../universes/FilmStripGallery';
-import { cinematicOverlayContent, cinematicScenes } from './CinematicData';
-import '../../../universes/CinematicMind.css';
+import FilmStripGallery from './components/FilmStripGallery';
+import { cinematicOverlayContent, cinematicScenes } from './data/content';
+import './PlanetPage.css';
 
-const CinematicPage = () => {
+const PlanetPage = () => {
   const navigate = useNavigate();
   const scrollRef = useRef(null);
   const { scrollXProgress } = useScroll({ container: scrollRef });
@@ -52,4 +52,4 @@ const CinematicPage = () => {
   );
 };
 
-export default CinematicPage;
+export default PlanetPage;

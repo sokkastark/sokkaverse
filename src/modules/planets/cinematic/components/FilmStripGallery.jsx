@@ -28,7 +28,7 @@ const FilmStripGallery = ({ onFrameClick }) => {
           >
             <div className="frame-image-box">
               {/* Placeholder for actual image/video thumbnail */}
-              <span className="frame-icon">📸</span>
+              <span className="frame-icon">{'\u{1F4F8}'}</span>
             </div>
             <div className="frame-label">{frame.title}</div>
           </motion.div>

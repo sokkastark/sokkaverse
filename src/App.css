@@ -285,7 +285,7 @@ body {
   width: 30px;
   height: auto;
   image-rendering: pixelated;
-  transform-origin: center center; /* ✅ ensure rotation happens around center */
+  transform-origin: center center; /* Ensure rotation happens around center. */
 }
 
 
@@ -940,4 +940,3 @@ body {
 .garden-back-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
-

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useAnimation } from 'framer-motion';
 
-import { soulThemeConfig } from './SoulData';
+import { soulThemeConfig } from './data/content';
 
 const SkyOrb = ({ type, timeProgress }) => {
   const yArcProgress = Math.sin(timeProgress * Math.PI);
@@ -42,7 +42,7 @@ const GroundLayer = () => {
   );
 };
 
-const SoulPage = () => {
+const PlanetPage = () => {
   const navigate = useNavigate();
   const [timeProgress, setTimeProgress] = useState(soulThemeConfig.initialTimeProgress);
   const [theme, setTheme] = useState(soulThemeConfig.initialTheme);
@@ -98,4 +98,4 @@ const SoulPage = () => {
   );
 };
 
-export default SoulPage;
+export default PlanetPage;

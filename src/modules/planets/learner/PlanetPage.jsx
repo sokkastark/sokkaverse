@@ -1,9 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { learnerPageContent } from './LearnerData';
+import { learnerPageContent } from './data/content';
 
-const LearnerPage = () => {
+const PlanetPage = () => {
   const navigate = useNavigate();
 
   return (
@@ -15,4 +15,4 @@ const LearnerPage = () => {
   );
 };
 
-export default LearnerPage;
+export default PlanetPage;

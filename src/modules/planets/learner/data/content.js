@@ -1,5 +1,5 @@
 export const learnerPageContent = {
-  title: 'Learner Terminal ðŸ’»',
+  title: 'Learner Terminal \u{1F4BB}',
   description: 'The code editor where you log your learning and projects.',
-  backLabel: 'â† Back to Galaxy',
+  backLabel: '\u2190 Back to Galaxy',
 };

@@ -1,9 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { labPageContent } from './LabData';
+import { labPageContent } from './data/content';
 
-const LabPage = () => {
+const PlanetPage = () => {
   const navigate = useNavigate();
 
   return (
@@ -15,4 +15,4 @@ const LabPage = () => {
   );
 };
 
-export default LabPage;
+export default PlanetPage;

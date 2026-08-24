@@ -2,11 +2,11 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import { AppStateProvider } from './core/state/appState';
-import CinematicPage from './modules/planets/cinematic/CinematicPage';
-import DesignPage from './modules/planets/design/DesignPage';
-import LabPage from './modules/planets/lab/LabPage';
-import SoulPage from './modules/planets/soul/SoulPage';
-import LearnerPage from './modules/planets/terminal/LearnerPage';
+import CinematicPlanetPage from './modules/planets/cinematic/PlanetPage';
+import DesignPlanetPage from './modules/planets/design/PlanetPage';
+import LabPlanetPage from './modules/planets/lab/PlanetPage';
+import SoulPlanetPage from './modules/planets/soul/PlanetPage';
+import LearnerPlanetPage from './modules/planets/learner/PlanetPage';
 import GalaxyHome from './modules/universe/GalaxyHome';
 import Terminal from './modules/terminal/Terminal';
 import VisaChallenge from './modules/visa/VisaChallenge';
@@ -27,11 +27,11 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomeRoute />} />
       <Route path="/visa/:planet" element={<VisaChallenge />} />
-      <Route path="/design" element={<DesignPage />} />
-      <Route path="/film" element={<CinematicPage />} />
-      <Route path="/soul" element={<SoulPage />} />
-      <Route path="/code" element={<LearnerPage />} />
-      <Route path="/lab" element={<LabPage />} />
+      <Route path="/design" element={<DesignPlanetPage />} />
+      <Route path="/film" element={<CinematicPlanetPage />} />
+      <Route path="/soul" element={<SoulPlanetPage />} />
+      <Route path="/code" element={<LearnerPlanetPage />} />
+      <Route path="/lab" element={<LabPlanetPage />} />
     </Routes>
   );
 }

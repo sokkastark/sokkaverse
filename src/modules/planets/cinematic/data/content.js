@@ -16,7 +16,7 @@ export const cinematicScenes = [
   {
     id: 'scene-vision',
     className: 'scene scene-vision',
-    title: 'III. The Vision (Directorâ€™s Mind)',
+    title: "III. The Vision (Director's Mind)",
     description: '// Where film ideas and creative consultation are born.',
     hasGallery: false,
   },
@@ -24,6 +24,6 @@ export const cinematicScenes = [
 
 export const cinematicOverlayContent = {
   label: "// DIRECTOR'S NOTES",
-  text: 'Scroll â†’ to explore the cinematic world.',
-  backLabel: 'â† Back to Galaxy',
+  text: 'Scroll \u2192 to explore the cinematic world.',
+  backLabel: '\u2190 Back to Galaxy',
 };

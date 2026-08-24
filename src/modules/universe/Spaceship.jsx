@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import shipImage from '../../planets/Spaceship.png';
+import shipImage from '../../assets/images/spaceship.png';
 
 const Spaceship = ({ destination, onArrival }) => {
   const [isFlying, setIsFlying] = useState(false);
@@ -74,7 +74,7 @@ const Spaceship = ({ destination, onArrival }) => {
               repeatType: 'loop',
             }}
           >
-            ðŸ”¥
+            {'\u{1F525}'}
           </motion.div>
         )}
         {isFlying && (
@@ -89,7 +89,7 @@ const Spaceship = ({ destination, onArrival }) => {
               repeatType: 'loop',
             }}
           >
-            ðŸ”¥
+            {'\u{1F525}'}
           </motion.div>
         )}
       </motion.div>
