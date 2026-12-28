@@ -1,0 +1,218 @@
+/* Multi-Stage Sci-Fi HUD Boot Entrance for Sokka-AI Console */
+
+.st-console {
+  opacity: 1;
+  transition: opacity 420ms ease-out;
+}
+
+.st-console[data-boot-stage='init'] {
+  opacity: 0;
+}
+
+.st-boot-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+.st-boot-wire-path {
+  fill: none;
+  stroke: rgba(103, 232, 249, 0.85);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 6px rgba(0, 217, 255, 0.55));
+  opacity: 0;
+  transition: opacity 460ms ease-out;
+}
+
+.st-console[data-boot-stage='outline'] .st-boot-wire-path,
+.st-console[data-boot-stage='shell'] .st-boot-wire-path,
+.st-console[data-boot-stage='interior'] .st-boot-wire-path {
+  opacity: 1;
+  animation: st-trace-perimeter 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.st-console[data-boot-stage='ready'] .st-boot-wire-path {
+  opacity: 0;
+  stroke-dashoffset: 0;
+}
+
+.st-console.is-reopen .st-boot-wire {
+  display: none;
+}
+
+.st-boot-brackets span {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  border-color: #67e8f9;
+  border-style: solid;
+  filter: drop-shadow(0 0 6px rgba(0, 217, 255, 0.55));
+  transition: opacity 480ms ease-out, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-boot-brackets span:nth-child(1) {
+  top: -4px;
+  left: -4px;
+  border-width: 2px 0 0 2px;
+  transform: translate(8px, 8px);
+}
+
+.st-boot-brackets span:nth-child(2) {
+  top: -4px;
+  right: -4px;
+  border-width: 2px 2px 0 0;
+  transform: translate(-8px, 8px);
+}
+
+.st-boot-brackets span:nth-child(3) {
+  bottom: -4px;
+  left: -4px;
+  border-width: 0 0 2px 2px;
+  transform: translate(8px, -8px);
+}
+
+.st-boot-brackets span:nth-child(4) {
+  bottom: -4px;
+  right: -4px;
+  border-width: 0 2px 2px 0;
+  transform: translate(-8px, -8px);
+}
+
+.st-console[data-boot-stage='outline'] .st-boot-brackets span,
+.st-console[data-boot-stage='shell'] .st-boot-brackets span,
+.st-console[data-boot-stage='interior'] .st-boot-brackets span {
+  opacity: 0.85;
+  transform: translate(0, 0);
+}
+
+.st-console[data-boot-stage='ready'] .st-boot-brackets span {
+  opacity: 0.48;
+  transform: translate(0, 0);
+}
+
+/* Stage transitions for glass shell, flares, and internal modules */
+.st-console .st-side-flare,
+.st-console .st-edge-flare {
+  transition: opacity 520ms ease-out, transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-console[data-boot-stage='init'] .st-side-flare,
+.st-console[data-boot-stage='outline'] .st-side-flare {
+  opacity: 0;
+  transform: translateY(-50%) scaleY(0.1);
+}
+
+.st-console[data-boot-stage='init'] .st-edge-flare,
+.st-console[data-boot-stage='outline'] .st-edge-flare {
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0.08);
+}
+
+.st-console[data-boot-stage='init'] .st-glass-shell,
+.st-console[data-boot-stage='outline'] .st-glass-shell {
+  opacity: 0;
+  background: transparent;
+  backdrop-filter: blur(0px) saturate(100%);
+  box-shadow: none;
+}
+
+.st-console .st-glass-shell {
+  transition:
+    opacity 620ms ease-out,
+    background 620ms ease-out,
+    backdrop-filter 620ms ease-out,
+    box-shadow 620ms ease-out;
+}
+
+.st-console .st-header,
+.st-console .st-nav-rail,
+.st-console .st-stream-bar,
+.st-console .st-output-panel,
+.st-console .st-input-box {
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms ease-out;
+}
+
+.st-console[data-boot-stage='init'] .st-header,
+.st-console[data-boot-stage='init'] .st-nav-rail,
+.st-console[data-boot-stage='init'] .st-stream-bar,
+.st-console[data-boot-stage='init'] .st-output-panel,
+.st-console[data-boot-stage='init'] .st-input-box,
+.st-console[data-boot-stage='outline'] .st-header,
+.st-console[data-boot-stage='outline'] .st-nav-rail,
+.st-console[data-boot-stage='outline'] .st-stream-bar,
+.st-console[data-boot-stage='outline'] .st-output-panel,
+.st-console[data-boot-stage='outline'] .st-input-box,
+.st-console[data-boot-stage='shell'] .st-header,
+.st-console[data-boot-stage='shell'] .st-nav-rail,
+.st-console[data-boot-stage='shell'] .st-stream-bar,
+.st-console[data-boot-stage='shell'] .st-output-panel,
+.st-console[data-boot-stage='shell'] .st-input-box {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.st-console[data-boot-stage='interior'] .st-header {
+  transition-delay: 40ms;
+}
+
+.st-console[data-boot-stage='interior'] .st-nav-rail,
+.st-console[data-boot-stage='interior'] .st-stream-bar,
+.st-console[data-boot-stage='interior'] .st-output-panel {
+  transition-delay: 140ms;
+}
+
+.st-console[data-boot-stage='interior'] .st-input-box {
+  transition-delay: 220ms;
+}
+
+/* Re-open after initial boot is snappy and smooth */
+.st-console.is-reopen {
+  animation: st-reopen-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Standby vs active input states */
+.st-input-box.is-standby {
+  opacity: 0.56;
+  box-shadow: inset 0 0 0 1px rgba(72, 218, 255, 0.24);
+}
+
+.st-input-box.is-standby .st-input-prompt {
+  opacity: 0.4;
+}
+
+.st-input-box.is-standby .st-input-field {
+  cursor: wait;
+}
+
+@keyframes st-trace-perimeter {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes st-reopen-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

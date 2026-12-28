@@ -1,0 +1,494 @@
+/* SV-01 Starship Bridge Holo-Visor HUD (matching Sokka-AI Terminal Design Language) */
+.fc-cockpit-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fc-cockpit-layout.is-monitor-hover {
+  cursor: pointer;
+}
+
+/* Positioned strictly inside the clear SV-01 PNG windshield aperture */
+.fc-windshield-stage {
+  position: fixed;
+  top: 14.5vh;
+  left: 13.6vw;
+  right: 13.6vw;
+  bottom: 32.6vh;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  pointer-events: none;
+}
+
+.fc-windshield-stage button,
+.fc-windshield-stage a {
+  pointer-events: auto;
+}
+
+/* Upper Holographic Bridge Wing Header */
+.fc-hud-top-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.fc-holo-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.32rem 1.05rem;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  border: 1px solid rgba(0, 229, 255, 0.52);
+  background:
+    radial-gradient(rgba(0, 229, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 22, 52, 0.78) 0%, rgba(4, 15, 36, 0.52) 50%, rgba(6, 22, 52, 0.76) 100%);
+  background-size: 16px 16px, 100% 100%;
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 22px rgba(0, 229, 255, 0.16), 0 0 22px rgba(0, 217, 255, 0.18);
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.fc-holo-header.is-alert {
+  border-color: rgba(244, 63, 94, 0.78);
+  background:
+    radial-gradient(rgba(244, 63, 94, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 10, 24, 0.78) 0%, rgba(22, 7, 16, 0.56) 50%, rgba(46, 10, 24, 0.78) 100%);
+  box-shadow: inset 0 0 22px rgba(244, 63, 94, 0.22), 0 0 22px rgba(244, 63, 94, 0.24);
+}
+
+.fc-cockpit-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.fc-gyro-core {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 9px rgba(0, 229, 255, 0.58));
+}
+
+.fc-gyro-core.is-alert {
+  filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.72));
+}
+
+.fc-gyro-svg { width: 34px; height: 34px; }
+.fc-gyro-ring { transform-origin: 32px 32px; }
+.fc-gyro-ring--outer { animation: fc-spin 11s linear infinite; }
+.fc-gyro-ring--inner { animation: fc-spin-rev 7.5s linear infinite; }
+
+.fc-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.fc-brand-copy strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  color: #f0faff;
+}
+
+.fc-brand-copy span {
+  font-family: 'Courier New', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: rgba(125, 211, 252, 0.85);
+}
+
+.fc-header-slashes {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 0.2rem;
+}
+
+.fc-header-slashes i {
+  width: 6px;
+  height: 12px;
+  background: linear-gradient(180deg, rgba(0, 229, 255, 0.65), rgba(56, 189, 248, 0.15));
+  transform: skewX(-24deg);
+  border-radius: 1px;
+}
+
+.fc-cockpit-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #9ef6ff;
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  white-space: nowrap;
+}
+
+.fc-center-kicker {
+  font-family: 'Courier New', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.22em;
+  color: rgba(125, 211, 252, 0.72);
+}
+
+.fc-cockpit-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.11em;
+  color: rgba(186, 230, 253, 0.88);
+  white-space: nowrap;
+}
+
+.fc-spectrum {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.fc-spectrum i {
+  width: 2.4px;
+  height: 6px;
+  background: #00e5ff;
+  border-radius: 1px;
+  animation: fc-wave 0.9s ease-in-out infinite alternate;
+}
+
+.fc-spectrum i:nth-child(2n) { height: 13px; animation-delay: 0.18s; }
+.fc-spectrum i:nth-child(3n) { height: 9px; animation-delay: 0.36s; }
+
+.fc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.68rem;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  border: 1px solid rgba(52, 211, 153, 0.62);
+  background: rgba(6, 78, 59, 0.5);
+  color: #a7f3d0;
+  font-weight: 700;
+}
+
+.fc-status-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.fc-status-pill.is-alert {
+  border-color: rgba(244, 63, 94, 0.86);
+  background: rgba(136, 19, 55, 0.58);
+  color: #fecdd3;
+}
+
+.fc-status-pill.is-alert i {
+  background: #f43f5e;
+  box-shadow: 0 0 8px #f43f5e;
+  animation: fc-blink 0.85s ease-in-out infinite alternate;
+}
+
+/* 5-Step Tactical Progression Matrix */
+.fc-top-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+
+.fc-step-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.12rem 0.55rem 0.12rem 0.2rem;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  border: 1px solid rgba(56, 226, 255, 0.2);
+  background: rgba(4, 14, 34, 0.58);
+  color: rgba(186, 224, 250, 0.62);
+  font-family: 'Courier New', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.fc-step-node:hover { color: #eef9ff; border-color: rgba(0, 229, 255, 0.52); }
+
+.fc-step-circle {
+  width: 20px;
+  height: 20px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 42, 82, 0.72);
+  color: #bae6fd;
+  font-weight: 700;
+  font-size: 0.6rem;
+}
+
+.fc-step-node.is-visited {
+  border-color: rgba(0, 229, 255, 0.35);
+  color: #93f2ff;
+}
+
+.fc-step-node.is-active {
+  border-color: rgba(0, 229, 255, 0.85);
+  background: rgba(0, 180, 235, 0.22);
+  color: #a5f3fc;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.36);
+}
+
+.fc-step-node.is-active .fc-step-circle {
+  background: #00e5ff;
+  color: #031122;
+}
+
+.fc-step-node.is-alert.is-active {
+  border-color: rgba(251, 113, 133, 0.9);
+  background: rgba(225, 29, 72, 0.26);
+  color: #ffe4e6;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.42);
+}
+
+.fc-step-node.is-alert.is-active .fc-step-circle {
+  background: #fb7185;
+  color: #20040c;
+}
+
+.fc-step-line {
+  width: 28px;
+  height: 1.5px;
+  background: rgba(148, 210, 255, 0.26);
+}
+
+.fc-step-line.is-lit {
+  background: linear-gradient(90deg, #00e5ff, rgba(0, 229, 255, 0.4));
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.45);
+}
+
+/* Detached Optical Caliper Container Around Holo Visor */
+.fc-holo-deck-shell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 16px rgba(0, 229, 255, 0.16));
+}
+
+.fc-caliper {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  z-index: 6;
+  pointer-events: none;
+  border-color: rgba(0, 229, 255, 0.88);
+  border-style: solid;
+}
+.fc-caliper.is-alert { border-color: rgba(251, 113, 133, 0.92); }
+.fc-caliper--tl { top: -5px; left: -5px; border-width: 1.8px 0 0 1.8px; }
+.fc-caliper--tr { top: -5px; right: -5px; border-width: 1.8px 1.8px 0 0; }
+.fc-caliper--bl { bottom: -5px; left: -5px; border-width: 0 0 1.8px 1.8px; }
+.fc-caliper--br { bottom: -5px; right: -5px; border-width: 0 1.8px 1.8px 0; }
+
+/* Sculpted Asymmetric Notched Holo-Visor Chassis */
+.fc-holo-deck {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.72rem 1.45rem 0.54rem;
+  clip-path: polygon(
+    4% 1%, 30.2% 1%, 32.3% 4%, 67.7% 4%, 69.8% 1%, 96.2% 1%,
+    99.4% 7%, 99.4% 37.5%, 98.1% 41%, 98.1% 62%, 99.4% 65.5%, 99.4% 93%,
+    96.2% 98.8%, 68.7% 98.8%, 66.8% 96.2%, 33.1% 96.2%, 31.2% 98.8%, 3.8% 98.8%,
+    0.6% 93%, 0.6% 65%, 1.9% 61.5%, 1.9% 40.5%, 0.6% 37%, 0.6% 7%
+  );
+  background:
+    radial-gradient(rgba(0, 229, 255, 0.13) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 18%, rgba(0, 229, 255, 0.15) 0%, transparent 45%),
+    linear-gradient(108deg, rgba(4, 16, 42, 0.62) 0%, rgba(4, 14, 34, 0.24) 56%, rgba(4, 12, 30, 0.04) 100%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+  box-shadow: inset 0 0 34px rgba(0, 217, 255, 0.12);
+  overflow: hidden;
+}
+
+.fc-holo-deck.is-alert {
+  background:
+    radial-gradient(rgba(244, 63, 94, 0.15) 1px, transparent 1px),
+    radial-gradient(ellipse at 14% 22%, rgba(244, 63, 94, 0.18) 0%, transparent 48%),
+    linear-gradient(108deg, rgba(36, 7, 18, 0.66) 0%, rgba(20, 6, 14, 0.28) 58%, rgba(16, 6, 14, 0.06) 100%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+  box-shadow: inset 0 0 36px rgba(244, 63, 94, 0.18);
+}
+
+.fc-holo-deck--security { animation: fc-glitch-burst 380ms steps(4, end) 1; }
+
+.fc-visor-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fc-border-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 34%, rgba(0, 229, 255, 0.07) 49%, rgba(224, 250, 255, 0.05) 51%, transparent 66%);
+  transform: translateX(-120%);
+  animation: fc-shimmer 8.5s ease-in-out infinite;
+}
+
+.fc-side-flare {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 2.5px;
+  height: 44px;
+  border-radius: 999px;
+  background: #67e8f9;
+  box-shadow: 0 0 12px #00e5ff, 0 0 22px rgba(2, 132, 199, 0.85);
+}
+.fc-side-flare--left { left: 1.45%; }
+.fc-side-flare--right { right: 1.45%; }
+.fc-side-flare.is-alert {
+  background: #fda4af;
+  box-shadow: 0 0 12px #f43f5e, 0 0 22px rgba(225, 29, 72, 0.85);
+}
+
+.fc-edge-flare {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 170px;
+  height: 2px;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0%, #00e5ff 55%, transparent 100%);
+}
+.fc-edge-flare--top { top: 3.4%; }
+.fc-edge-flare--bottom { bottom: 3.2%; width: 140px; opacity: 0.72; }
+.fc-edge-flare.is-alert {
+  background: radial-gradient(circle, #ffe4e6 0%, #f43f5e 55%, transparent 100%);
+}
+
+.fc-holo-scanbeam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(56, 226, 255, 0.42), transparent);
+  opacity: 0.34;
+  animation: fc-scan-sweep 8s linear infinite;
+}
+
+.fc-holo-scanbeam.is-alert-sweep {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.8), transparent);
+  opacity: 0.65;
+  animation: fc-scan-sweep 2.2s linear infinite;
+}
+
+.fc-scene-viewport {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.fc-scene-viewport::-webkit-scrollbar { display: none; }
+
+.fc-scene-motion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Bottom Holo Navigation Row Inside Windshield */
+.fc-nav-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.32rem 0.2rem 0.14rem;
+  margin-top: 0.15rem;
+  border-top: 1px solid rgba(56, 226, 255, 0.16);
+}
+
+.fc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 96px;
+  justify-content: center;
+  padding: 0.32rem 1.02rem;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  border: 1px solid rgba(56, 226, 255, 0.62);
+  background: rgba(6, 24, 52, 0.78);
+  color: #e6f7ff;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.fc-nav-btn--next {
+  border-color: rgba(168, 85, 247, 0.85);
+  background: linear-gradient(120deg, rgba(14, 116, 214, 0.88), rgba(139, 92, 246, 0.88));
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+  color: #ffffff;
+}
+
+.fc-nav-btn--next.is-alert {
+  border-color: rgba(251, 113, 133, 0.9);
+  background: linear-gradient(120deg, rgba(190, 18, 60, 0.88), rgba(139, 92, 246, 0.85));
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.48);
+}
+
+.fc-nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.48);
+}
+.fc-nav-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+
+.fc-nav-center { display: inline-flex; align-items: center; gap: 0.6rem; }
+.fc-dot-track { display: inline-flex; align-items: center; gap: 0.4rem; }
+.fc-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(125, 211, 252, 0.55); background: transparent; }
+.fc-dot.is-active { width: 9px; height: 9px; border-color: #38e2ff; background: #38e2ff; box-shadow: 0 0 10px #38e2ff; }
+.fc-dot.is-active.is-alert { border-color: #fb7185; background: #f43f5e; box-shadow: 0 0 10px #f43f5e; }
+.fc-step-counter { font-family: 'Courier New', monospace; font-size: 0.68rem; letter-spacing: 0.14em; color: rgba(186, 230, 253, 0.88); white-space: nowrap; }
+
+@keyframes fc-scan-sweep { 0% { top: -2%; } 100% { top: 102%; } }
+@keyframes fc-shimmer { 0%, 40% { transform: translateX(-120%); } 78%, 100% { transform: translateX(120%); } }
+@keyframes fc-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes fc-glitch-burst { 0% { transform: translate(0, 0); } 25% { transform: translate(-4px, 1px); filter: hue-rotate(22deg) contrast(1.12); } 50% { transform: translate(3px, -2px); } 100% { transform: translate(0, 0); filter: none; } }
+@keyframes fc-blink { from { opacity: 0.55; } to { opacity: 1; } }

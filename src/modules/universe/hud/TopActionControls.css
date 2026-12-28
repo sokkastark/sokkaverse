@@ -1,0 +1,387 @@
+/* Top-right AI Terminal & 2D View Glassmorphism Controls */
+.tac-group {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.tac-btn {
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(0, 185, 255, 0.22));
+  transition: transform 160ms ease, filter 200ms ease;
+}
+
+.tac-btn--terminal {
+  min-width: 218px;
+}
+
+.tac-btn--view {
+  min-width: 152px;
+}
+
+.tac-shell {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 1.05rem;
+  box-sizing: border-box;
+  clip-path: polygon(
+    11px 0,
+    calc(100% - 11px) 0,
+    100% 11px,
+    100% calc(100% - 11px),
+    calc(100% - 11px) 100%,
+    11px 100%,
+    0 calc(100% - 11px),
+    0 11px
+  );
+  background:
+    radial-gradient(circle at 12% 88%, rgba(139, 92, 246, 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 90% 14%, rgba(139, 92, 246, 0.24) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, rgba(0, 217, 255, 0.22) 0%, transparent 62%),
+    linear-gradient(172deg, rgba(16, 48, 88, 0.72) 0%, rgba(6, 19, 36, 0.88) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    inset 0 0 0 1.3px rgba(72, 218, 255, 0.72),
+    inset 0 0 14px rgba(0, 217, 255, 0.14),
+    inset 0 1px 0 rgba(232, 245, 255, 0.42);
+  transition: box-shadow 200ms ease, background 200ms ease;
+}
+
+/* Slow-moving light sweep across glass */
+.tac-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(232, 245, 255, 0.12) 48%,
+    rgba(0, 217, 255, 0.16) 52%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+  animation: tac-sweep 9s ease-in-out infinite;
+}
+
+@keyframes tac-sweep {
+  0%,
+  42% {
+    transform: translateX(-130%);
+  }
+  75%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Top & bottom edge specular flares */
+.tac-edge-flare {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 58px;
+  height: 2px;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0%, #22d3ee 48%, transparent 100%);
+  opacity: 0.85;
+  transition: opacity 200ms ease, width 200ms ease;
+}
+
+.tac-edge-flare--top {
+  top: 0;
+}
+
+.tac-edge-flare--bottom {
+  bottom: 0;
+  opacity: 0.72;
+}
+
+.tac-inner-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tac-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.56rem;
+}
+
+.tac-status-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #00d9ff, 0 0 14px rgba(0, 217, 255, 0.8);
+  animation: tac-dot-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes tac-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.tac-icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: #67e8f9;
+  filter: drop-shadow(0 0 6px rgba(0, 217, 255, 0.55));
+}
+
+.tac-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(103, 232, 249, 0.52);
+  box-shadow: 0 0 5px rgba(0, 217, 255, 0.35);
+}
+
+.tac-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Bottom-right diagonal cyan indicator bars */
+.tac-slants {
+  position: absolute;
+  right: 16px;
+  bottom: 2px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  pointer-events: none;
+}
+
+.tac-slants i {
+  display: block;
+  width: 2.5px;
+  height: 5px;
+  transform: skewX(-28deg);
+  background: rgba(34, 211, 238, 0.82);
+  box-shadow: 0 0 4px rgba(0, 217, 255, 0.55);
+}
+
+/* Hover & Active States */
+.tac-btn:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(0, 217, 255, 0.42));
+}
+
+.tac-btn:hover .tac-shell {
+  box-shadow:
+    inset 0 0 0 1.4px rgba(103, 232, 249, 0.92),
+    inset 0 0 18px rgba(0, 217, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.tac-btn:hover .tac-edge-flare {
+  width: 78px;
+  opacity: 1;
+}
+
+.tac-btn.is-active {
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 15px rgba(0, 217, 255, 0.56));
+}
+
+.tac-btn.is-active .tac-shell {
+  background:
+    radial-gradient(circle at 12% 88%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 0%, rgba(0, 217, 255, 0.34) 0%, transparent 65%),
+    linear-gradient(172deg, rgba(16, 74, 132, 0.82) 0%, rgba(7, 28, 54, 0.92) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px #67e8f9,
+    inset 0 0 22px rgba(0, 217, 255, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.tac-btn.is-active .tac-edge-flare {
+  width: 84px;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .tac-btn {
+    height: 36px;
+  }
+
+  .tac-btn--terminal {
+    min-width: 158px;
+  }
+
+  .tac-btn--view {
+    min-width: 118px;
+  }
+
+  .tac-shell {
+    padding: 0 0.72rem;
+  }
+
+  .tac-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .tac-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+  }
+
+  .tac-slants {
+    display: none;
+  }
+}
+
+/* ===================================================================== */
+/* 2D View — 16-Bit Pixel-Art Arcade Frame Style for Top-Right HUD Cards */
+/* ===================================================================== */
+.tac-group.is-pixel-2d .tac-btn {
+  height: 44px;
+  filter: none;
+  transition: transform 80ms steps(2);
+}
+
+.tac-group.is-pixel-2d .tac-edge-flare,
+.tac-group.is-pixel-2d .tac-inner-outline,
+.tac-group.is-pixel-2d .tac-shimmer {
+  display: none;
+}
+
+.tac-group.is-pixel-2d .tac-shell {
+  clip-path: none;
+  border-radius: 0;
+  padding: 0 1.05rem;
+  backdrop-filter: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(34, 211, 238, 0.06) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #162e6b 0%, #091538 100%);
+  box-shadow:
+    inset 2px 2px 0 #7ef4ff,
+    inset -2px -2px 0 #0e7490,
+    0 0 0 2px #050a18,
+    0 -3px 0 0 #22d3ee,
+    0 3px 0 0 #22d3ee,
+    -3px 0 0 0 #22d3ee,
+    3px 0 0 0 #22d3ee,
+    5px 5px 0 2px #020510;
+}
+
+.tac-group.is-pixel-2d .tac-btn:hover .tac-shell {
+  background:
+    repeating-linear-gradient(0deg, rgba(103, 232, 249, 0.1) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #1d408f 0%, #0e2152 100%);
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #06b6d4,
+    0 0 0 2px #050a18,
+    0 -3px 0 0 #67e8f9,
+    0 3px 0 0 #67e8f9,
+    -3px 0 0 0 #67e8f9,
+    3px 0 0 0 #67e8f9,
+    5px 5px 0 2px #020510;
+}
+
+.tac-group.is-pixel-2d .tac-btn:active {
+  transform: translate(2px, 2px);
+}
+
+.tac-group.is-pixel-2d .tac-btn.is-active .tac-shell {
+  background:
+    repeating-linear-gradient(0deg, rgba(103, 232, 249, 0.12) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #144e7a 0%, #092544 100%);
+  box-shadow:
+    inset 2px 2px 0 #a5f3fc,
+    inset -2px -2px 0 #0e7490,
+    0 0 0 2px #050a18,
+    0 -3px 0 0 #67e8f9,
+    0 3px 0 0 #67e8f9,
+    -3px 0 0 0 #67e8f9,
+    3px 0 0 0 #67e8f9,
+    5px 5px 0 2px #020510;
+}
+
+.tac-group.is-pixel-2d .tac-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: #34d399;
+  box-shadow: 2px 2px 0 #022c22;
+}
+
+.tac-group.is-pixel-2d .tac-icon--pixel {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 #040b1d);
+}
+
+.tac-group.is-pixel-2d .tac-sep {
+  width: 2px;
+  height: 18px;
+  background: #22d3ee;
+  box-shadow: 2px 0 0 #040b1d;
+}
+
+.tac-group.is-pixel-2d .tac-label {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-shadow: 2px 2px 0 #020612;
+}
+
+.tac-group.is-pixel-2d .tac-slants {
+  right: 8px;
+  bottom: 4px;
+  gap: 3px;
+}
+
+.tac-group.is-pixel-2d .tac-slants i {
+  width: 4px;
+  height: 4px;
+  transform: none;
+  background: #67e8f9;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .tac-group.is-pixel-2d .tac-btn {
+    height: 36px;
+  }
+
+  .tac-group.is-pixel-2d .tac-label {
+    font-size: 0.5rem;
+  }
+
+  .tac-group.is-pixel-2d .tac-icon--pixel {
+    width: 16px;
+    height: 16px;
+  }
+}

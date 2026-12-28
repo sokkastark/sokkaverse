@@ -1,0 +1,275 @@
+/* ==========================================================================
+   2D View Only — Pure Grid-Aligned 16-bit Pixel-Art Launch Console
+   Uses 228x58 pixelated canvas armor + crisp stepped CSS borders/icons
+   so zero smooth vector edges appear anywhere in 2D View.
+   ========================================================================== */
+
+.lb-console.is-pixel-2d {
+  position: relative;
+  width: 684px;
+  max-width: 96vw;
+  height: 174px;
+  padding: 0 18px;
+  align-items: center;
+  justify-content: space-between;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.78));
+  font-family: 'Courier New', Consolas, monospace;
+}
+
+.lb-px-hull-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.lb-console.is-pixel-2d .lb-meter-pod {
+  position: relative;
+  z-index: 3;
+  width: 132px;
+  height: 132px;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.lb-console.is-pixel-2d .lb-side-flare,
+.lb-console.is-pixel-2d .lb-side-ticks,
+.lb-console.is-pixel-2d .lb-bottom-flare,
+.lb-console.is-pixel-2d .lb-center-deck::before {
+  display: none;
+}
+
+.lb-px-dial-svg {
+  width: 66px;
+  height: 66px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* Center Telemetry Bridge inside pixelated hull chamber (x: 53..175 of 228) */
+.lb-console.is-pixel-2d .lb-center-deck {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: 120px;
+  margin: 0 14px;
+  padding: 0.42rem 0.45rem 0.22rem;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lb-console.is-pixel-2d .lb-header {
+  padding-bottom: 0.24rem;
+  border-bottom: 0;
+}
+
+.lb-console.is-pixel-2d .lb-header-title {
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #22d3ee;
+  text-shadow: 2px 2px 0 #020512;
+}
+
+.lb-console.is-pixel-2d .lb-autopilot-text {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  text-shadow: 1px 1px 0 #020512;
+}
+
+/* Stepped pixel-block diagonal bars (no smooth diagonal gradients) */
+.lb-console.is-pixel-2d .lb-slant-bars {
+  width: 30px;
+  height: 6px;
+  background:
+    repeating-linear-gradient(90deg, #22d3ee 0 3px, transparent 3px 6px);
+}
+
+.lb-console.is-pixel-2d .lb-header-signal i {
+  width: 3px;
+  border-radius: 0;
+}
+
+.lb-console.is-pixel-2d .lb-main-row {
+  padding: 0.04rem 0 0.06rem;
+  border-bottom: 0;
+  gap: 0.48rem;
+}
+
+.lb-console.is-pixel-2d .lb-center-reticle {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+}
+
+.lb-heading-line {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lb-console.is-pixel-2d .lb-main-heading {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #020512;
+  margin: 0;
+}
+
+.lb-heading-slashes {
+  display: inline-block;
+  width: 48px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #1d4ed8 0 3px, transparent 3px 6px);
+}
+
+.lb-console.is-pixel-2d .lb-main-desc {
+  margin-top: 0.1rem;
+  font-size: 0.5rem;
+  letter-spacing: -0.02em;
+  color: #cbd5e1;
+}
+
+/* Stepped Pixel Telemetry Box (square pixel border, zero vector polygon cuts) */
+.lb-console.is-pixel-2d .lb-telemetry-row {
+  padding: 0.16rem 0.5rem;
+  border-bottom: 0;
+  clip-path: none;
+  border-radius: 0;
+  background: #040c24;
+  border: 2px solid #22d3ee;
+  box-shadow: inset 2px 2px 0 #0c4a6e, 2px 2px 0 #020512;
+}
+
+.lb-console.is-pixel-2d .lb-metric-badge {
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: #22d3ee;
+  width: 15px;
+  height: 15px;
+}
+
+.lb-console.is-pixel-2d .lb-metric-badge svg {
+  width: 14px;
+  height: 14px;
+  image-rendering: pixelated;
+}
+
+.lb-console.is-pixel-2d .lb-metric-label {
+  font-size: 0.46rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.lb-console.is-pixel-2d .lb-metric-val {
+  font-size: 0.62rem;
+  color: #ffffff;
+}
+
+.lb-console.is-pixel-2d .lb-metric-sep {
+  width: 2px;
+  height: 16px;
+  background: #1e4b8a;
+}
+
+.lb-console.is-pixel-2d .lb-fuel-bars i {
+  width: 12px;
+  height: 6px;
+  border-radius: 0;
+  background: #22d3ee;
+  border: 1px solid #a5f3fc;
+  box-shadow: 2px 2px 0 #020512;
+}
+
+/* Square Stepped Pixel Buttons & Chevrons */
+.lb-console.is-pixel-2d .lb-controls-row {
+  padding-top: 0.08rem;
+  gap: 0.34rem;
+}
+
+.lb-console.is-pixel-2d .lb-icon-btn {
+  width: 24px;
+  height: 22px;
+  border-radius: 0;
+  clip-path: none;
+  border: 2px solid #2563eb;
+  background: linear-gradient(180deg, #1b3173 0%, #09153c 100%);
+  box-shadow: inset 2px 2px 0 #60a5fa, 2px 2px 0 #020512;
+  color: #bae6fd;
+}
+
+.lb-console.is-pixel-2d .lb-icon-btn svg {
+  width: 12px;
+  height: 12px;
+  image-rendering: pixelated;
+}
+
+.lb-console.is-pixel-2d .lb-icon-btn:hover:not(:disabled),
+.lb-console.is-pixel-2d .lb-icon-btn.is-lit {
+  border-color: #22d3ee;
+  background: linear-gradient(180deg, #0e4f8a 0%, #082b5c 100%);
+  box-shadow: inset 2px 2px 0 #a5f3fc, 2px 2px 0 #020512;
+  color: #ffffff;
+}
+
+.lb-px-chevron {
+  width: 8px;
+  height: 14px;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.lb-console.is-pixel-2d .lb-launch-btn {
+  border-radius: 0;
+  clip-path: none;
+  min-width: 124px;
+  height: 24px;
+  padding: 0 0.72rem;
+  border: 2px solid #67e8f9;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+  box-shadow: inset 2px 2px 0 #e0faff, inset -2px -2px 0 #0c4a6e, 3px 3px 0 #020512;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #020512;
+}
+
+.lb-console.is-pixel-2d .lb-launch-btn.is-armed {
+  border-color: #a5f3fc;
+  background: linear-gradient(180deg, #22d3ee 0%, #0284c7 100%);
+  box-shadow: inset 2px 2px 0 #ffffff, 3px 3px 0 #020512, 0 0 12px rgba(34, 211, 238, 0.75);
+}
+
+.lb-console.is-pixel-2d .lb-launch-btn svg {
+  width: 12px;
+  height: 12px;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 720px) {
+  .lb-console.is-pixel-2d { width: 96vw; height: 148px; padding: 0 8px; }
+  .lb-console.is-pixel-2d .lb-meter-pod { display: none; }
+  .lb-console.is-pixel-2d .lb-center-deck { margin: 0 20px; }
+  .lb-heading-slashes, .lb-console.is-pixel-2d .lb-main-desc { display: none; }
+}

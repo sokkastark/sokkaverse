@@ -1,0 +1,331 @@
+/* Holographic Planet Target-Lock Ring & Target Information HUD */
+.tar-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tar-layer.is-exiting {
+  opacity: 0;
+}
+
+.tar-layer.is-exiting * {
+  pointer-events: none !important;
+}
+
+/* On-Planet Lock Reticle */
+.tar-lock-ring {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: tar-ring-lock 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+
+.tar-layer.is-exiting .tar-lock-ring {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+@keyframes tar-ring-lock {
+  from {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(1.24);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.tar-lock-banner {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--tar-accent, #00d9ff) 70%, transparent);
+  background: rgba(6, 19, 33, 0.85);
+  font-family: 'Courier New', monospace;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #67e8f9;
+  white-space: nowrap;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%);
+}
+
+.tar-lock-banner i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #00d9ff;
+  animation: tar-pulse 1.8s ease-in-out infinite;
+}
+
+.tar-lock-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tar-arc-pulse {
+  animation: tar-arc-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes tar-arc-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes tar-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tar-connector-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Target Information HUD Card */
+.tar-info-card {
+  position: absolute;
+  pointer-events: auto;
+  width: 278px;
+  padding: 0.68rem 0.82rem 0.72rem;
+  box-sizing: border-box;
+  color: #e8f5ff;
+  clip-path: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px),
+    0 12px
+  );
+  background:
+    linear-gradient(rgba(0, 217, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.2) 0%, transparent 48%),
+    linear-gradient(170deg, rgba(12, 40, 76, 0.72) 0%, rgba(6, 19, 36, 0.86) 100%);
+  background-size: 12px 12px, 12px 12px, 100% 100%, 100% 100%;
+  backdrop-filter: blur(16px) saturate(145%);
+  box-shadow:
+    inset 0 0 0 1.2px color-mix(in srgb, var(--tar-accent, #00d9ff) 75%, #168bff),
+    inset 0 0 16px rgba(0, 217, 255, 0.14),
+    0 10px 26px rgba(0, 0, 0, 0.52);
+  animation: tar-card-in 240ms ease-out;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tar-layer.is-exiting .tar-info-card {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+}
+
+.tar-info-card.is-docked {
+  top: 6.2rem;
+  left: 1rem;
+}
+
+@keyframes tar-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tar-card-pip {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 2px;
+  background: radial-gradient(circle, #e8f5ff 0%, #00d9ff 55%, transparent 100%);
+}
+
+.tar-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding-bottom: 0.36rem;
+  margin-bottom: 0.36rem;
+  border-bottom: 1px solid rgba(56, 216, 255, 0.24);
+}
+
+.tar-lock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #67e8f9;
+}
+
+.tar-lock-chip i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 7px #00d9ff;
+  animation: tar-pulse 1.8s ease-in-out infinite;
+}
+
+.tar-sector-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.11em;
+  color: #7896aa;
+}
+
+.tar-planet-name {
+  margin: 0 0 0.08rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.tar-planet-sub {
+  font-size: 0.66rem;
+  color: #9dc5de;
+  margin-bottom: 0.45rem;
+}
+
+.tar-data-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.38rem 0.48rem;
+  margin-bottom: 0.52rem;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 216, 255, 0.22);
+  background: rgba(3, 13, 26, 0.55);
+}
+
+.tar-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+}
+
+.tar-data-key {
+  letter-spacing: 0.1em;
+  color: #7896aa;
+}
+
+.tar-data-val {
+  color: #e8f5ff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+.tar-data-val--cyan {
+  color: #67e8f9;
+}
+
+.tar-data-val--mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.tar-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.tar-btn {
+  flex: 1;
+  height: 27px;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(92, 225, 255, 0.5);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  transition: box-shadow 160ms ease, transform 140ms ease, border-color 160ms ease;
+}
+
+.tar-btn--engage {
+  border-color: #67e8f9;
+  background: linear-gradient(180deg, rgba(22, 168, 248, 0.62) 0%, rgba(10, 78, 152, 0.8) 100%);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.36);
+}
+
+.tar-btn--engage:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.62);
+}
+
+.tar-btn--engage:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tar-btn--unlock {
+  border-color: rgba(120, 150, 170, 0.48);
+  background: rgba(6, 20, 38, 0.78);
+  color: #b7cede;
+}
+
+.tar-btn--unlock:hover {
+  border-color: #67e8f9;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .tar-info-card {
+    width: min(270px, calc(100vw - 20px));
+    top: 5.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .tar-info-card.is-docked {
+    left: 50%;
+  }
+
+  .tar-layer.is-exiting .tar-info-card {
+    transform: translateX(-50%) translateY(-6px) scale(0.97);
+  }
+}

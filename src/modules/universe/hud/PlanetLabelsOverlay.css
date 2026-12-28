@@ -1,0 +1,180 @@
+/* Projected 3D Sector-Selection Callouts */
+.planet-markers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.planet-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--hud-white);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 180ms ease, filter 180ms ease;
+}
+
+.planet-marker-frame {
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--marker-accent, #00d9ff) 55%, #168bff) 0%,
+    rgba(22, 139, 255, 0.25) 60%,
+    color-mix(in srgb, var(--marker-accent, #00d9ff) 45%, #168bff) 100%
+  );
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+  transition: background 180ms ease, filter 180ms ease;
+}
+
+.planet-marker-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+  padding: 0.34rem 0.62rem;
+  background:
+    linear-gradient(rgba(0, 217, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.045) 1px, transparent 1px),
+    rgba(6, 19, 33, 0.78);
+  background-size: 8px 8px, 8px 8px, 100% 100%;
+  backdrop-filter: blur(8px);
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+
+.planet-marker-head {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.planet-marker-dot {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--marker-accent, var(--hud-cyan));
+  box-shadow: 0 0 6px var(--marker-accent, var(--hud-cyan));
+}
+
+.planet-marker-sector {
+  font-family: 'Courier New', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--hud-muted);
+}
+
+.planet-marker-state {
+  margin-left: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  padding-left: 0.35rem;
+  color: color-mix(in srgb, var(--marker-accent, #00d9ff) 78%, var(--hud-white));
+  opacity: 0.75;
+}
+
+.planet-marker-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--hud-white);
+}
+
+.planet-marker-stem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 1px;
+  height: 9px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--marker-accent, #00d9ff) 75%, transparent),
+    transparent
+  );
+}
+
+.planet-marker-anchor {
+  margin-top: auto;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--marker-accent, var(--hud-cyan));
+  opacity: 0.75;
+}
+
+.planet-marker.is-hovered .planet-marker-frame,
+.planet-marker:hover .planet-marker-frame {
+  background: linear-gradient(
+    135deg,
+    var(--marker-accent, var(--hud-cyan)) 0%,
+    rgba(0, 217, 255, 0.72) 100%
+  );
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--marker-accent, #00d9ff) 45%, transparent));
+}
+
+.planet-marker.is-hovered .planet-marker-sector,
+.planet-marker:hover .planet-marker-sector,
+.planet-marker.is-selected .planet-marker-sector {
+  color: var(--hud-cyan);
+}
+
+.planet-marker.is-selected .planet-marker-frame {
+  background: linear-gradient(
+    135deg,
+    var(--marker-accent, var(--hud-cyan)) 0%,
+    var(--hud-cyan) 100%
+  );
+  filter: drop-shadow(0 0 11px color-mix(in srgb, var(--marker-accent, #00d9ff) 60%, transparent));
+}
+
+.planet-marker.is-selected .planet-marker-inner {
+  background:
+    linear-gradient(rgba(0, 217, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.09) 1px, transparent 1px),
+    rgba(6, 26, 44, 0.90);
+  background-size: 8px 8px, 8px 8px, 100% 100%;
+}
+
+.planet-marker.is-selected .planet-marker-state {
+  color: var(--hud-cyan);
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .planet-marker-sector,
+  .planet-marker-state {
+    display: none;
+  }
+
+  .planet-marker-title {
+    font-size: 0.66rem;
+  }
+}

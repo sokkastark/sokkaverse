@@ -1,0 +1,283 @@
+/* Transparent Holographic Scene Interiors (leaving right planet horizon razor-sharp) */
+.fc-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fc-split-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(175px, 0.58fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.fc-copy-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.42rem 0.72rem;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  border: 1px solid rgba(0, 229, 255, 0.24);
+  background:
+    linear-gradient(90deg, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
+    linear-gradient(155deg, rgba(4, 15, 38, 0.72) 0%, rgba(3, 10, 26, 0.44) 100%);
+  box-shadow: inset 2px 0 0 rgba(0, 229, 255, 0.65);
+}
+
+.fc-scene-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fc-kicker-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  background: rgba(0, 217, 255, 0.14);
+  color: #67e8f9;
+}
+
+.fc-kicker-badge svg { width: 14px; height: 14px; }
+.fc-kicker-badge--pulse { animation: fc-pulse-halo 2s ease-in-out infinite; }
+
+.fc-eyebrow {
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #67e8f9;
+}
+
+.fc-eyebrow--alert { color: #fda4af; }
+
+.fc-headline {
+  margin: 0;
+  font-size: clamp(1.26rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.42);
+}
+
+.fc-headline--tx {
+  font-size: clamp(1.18rem, 1.75vw, 1.52rem);
+}
+
+.fc-classification {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(186, 230, 253, 0.86);
+}
+
+.fc-confirm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: rgba(6, 78, 59, 0.38);
+  color: #a7f3d0;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.fc-confirm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.fc-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+.fc-telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.34rem 0.62rem;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  border: 1px solid rgba(56, 226, 255, 0.36);
+  background: linear-gradient(160deg, rgba(4, 20, 48, 0.68), rgba(2, 12, 30, 0.52));
+  box-shadow: inset 0 1px 0 rgba(0, 229, 255, 0.24);
+}
+
+.fc-telemetry-key {
+  font-family: 'Courier New', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: rgba(165, 224, 255, 0.74);
+}
+
+.fc-telemetry-val {
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  color: #f8fafc;
+}
+
+.fc-signal-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #dbeafe;
+}
+
+.fc-inline-cta {
+  padding: 0.36rem 0.92rem;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  border: 1px solid rgba(56, 226, 255, 0.82);
+  background: linear-gradient(120deg, rgba(0, 217, 255, 0.24), rgba(56, 189, 248, 0.16));
+  box-shadow: 0 0 14px rgba(0, 217, 255, 0.24);
+  color: #e0f7ff;
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.fc-inline-cta--alert {
+  border-color: rgba(251, 113, 133, 0.9);
+  background: linear-gradient(120deg, rgba(244, 63, 94, 0.32), rgba(190, 18, 60, 0.24));
+  box-shadow: 0 0 16px rgba(244, 63, 94, 0.28);
+  color: #ffe4e6;
+}
+
+/* Scene 02 — Transmission */
+.fc-transmission {
+  gap: 0.35rem;
+}
+
+.fc-tx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fc-waveform {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+
+.fc-waveform i {
+  width: 2.6px;
+  height: 11px;
+  border-radius: 999px;
+  background: #38e2ff;
+  box-shadow: 0 0 8px rgba(56, 226, 255, 0.75);
+  animation: fc-wave 0.9s ease-in-out infinite alternate;
+}
+
+.fc-waveform i:nth-child(2n) { height: 20px; animation-delay: 0.16s; }
+.fc-waveform i:nth-child(3n) { height: 7px; animation-delay: 0.34s; }
+.fc-waveform i:nth-child(5n) { height: 16px; animation-delay: 0.5s; }
+
+.fc-tx-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fc-tx-hex {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.45));
+}
+
+.fc-tx-quote {
+  margin: 0.1rem 0;
+  padding: 0.52rem 0.85rem;
+  border-left: 2.5px solid #38e2ff;
+  background: rgba(4, 14, 34, 0.46);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.86rem;
+  line-height: 1.44;
+  color: #edf8ff;
+}
+
+.fc-tx-quote p { margin: 0; }
+.fc-tx-quote p + p { margin-top: 0.45rem; }
+
+.fc-tx-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.46rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  color: #a7f3d0;
+}
+
+/* Scene 03 — Three Dimensions */
+.fc-dimensions {
+  gap: 0.34rem;
+}
+
+.fc-dim-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.fc-dim-narrative {
+  padding: 0.42rem 0.78rem;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  border: 1px solid rgba(56, 226, 255, 0.32);
+  border-left: 2.5px solid #00e5ff;
+  background: linear-gradient(160deg, rgba(4, 18, 44, 0.74), rgba(3, 11, 28, 0.56));
+  font-size: 0.74rem;
+  line-height: 1.34;
+  color: #e4f4ff;
+}
+
+.fc-dim-narrative p { margin: 0.06rem 0; }
+.fc-dim-closing { color: #7ef4ff; font-weight: 700; margin-top: 0.14rem !important; }
+
+.fc-dim-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.fc-dim-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding: 0.5rem 0.74rem;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  border: 1px solid rgba(56, 226, 255, 0.48);
+  background: linear-gradient(165deg, rgba(5, 20, 48, 0.8), rgba(3, 11, 28, 0.62));
+  box-shadow: inset 0 1px 0 rgba(0, 229, 255, 0.28);
+}
+
+.fc-dim-card--cyan { border-color: rgba(56, 226, 255, 0.56); }
+.fc-dim-card--violet { border-color: rgba(167, 139, 250, 0.56); }
+.fc-dim-card--magenta { border-color: rgba(232, 121, 249, 0.56); }
+
+.fc-dim-code { font-family: 'Courier New', monospace; font-size: 0.56rem; letter-spacing: 0.15em; color: #93c5fd; }
+.fc-dim-title { margin: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; color: #ffffff; }
+.fc-dim-sub { margin: 0; font-size: 0.7rem; font-weight: 600; color: #7ef4ff; }
+.fc-dim-desc { margin: 0.04rem 0 0; font-size: 0.69rem; line-height: 1.3; color: rgba(224, 242, 254, 0.86); }

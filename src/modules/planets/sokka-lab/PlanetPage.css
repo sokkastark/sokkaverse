@@ -1,0 +1,21 @@
+.lab-planet-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #030714;
+  color: #f8fafc;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.lab-planet-root .ds-space-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.lab-planet-root .ds-space-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}

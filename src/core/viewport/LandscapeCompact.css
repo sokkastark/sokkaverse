@@ -1,0 +1,137 @@
+/* Compact Desktop Layout Scaling for Mobile Landscape Viewports (short heights <= 540px) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .mission-hud {
+    padding: 0.36rem 0.55rem !important;
+  }
+
+  .hud-top-bar {
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 0.4rem !important;
+  }
+
+  .sh-panel,
+  .tac-group,
+  .hud-dial-cluster--left,
+  .hud-dial-cluster--right,
+  .lb-console {
+    transform: none !important;
+    zoom: 0.54;
+  }
+
+  .mission-hud[data-hud-revealed='false'] .sh-panel,
+  .mission-hud[data-hud-revealed='false'] .tac-group,
+  .mission-hud[data-hud-revealed='false'] .hud-dial-cluster,
+  .mission-hud[data-hud-revealed='false'] .lb-console {
+    opacity: 0;
+    transform: translateY(8px) !important;
+  }
+
+  .hud-bottom-deck {
+    grid-template-columns: auto 1fr auto !important;
+    grid-template-areas: 'left center right' !important;
+    align-items: end !important;
+    gap: 0.35rem !important;
+  }
+
+  /* AI Terminal Drawer Compact Fit for 360px-430px Phone Height */
+  .hud-terminal-drawer {
+    top: 49% !important;
+    width: min(620px, calc(100vw - 24px)) !important;
+    height: min(312px, calc(100vh - 86px)) !important;
+  }
+
+  .hud-terminal-drawer.is-maximized {
+    top: 50% !important;
+    width: 97vw !important;
+    height: 94vh !important;
+  }
+
+  .st-console {
+    gap: 0.26rem !important;
+  }
+
+  .st-glass-shell {
+    padding: 0.42rem 0.85rem 0.38rem !important;
+  }
+
+  .st-header {
+    padding: 0.08rem 0.2rem 0.32rem !important;
+  }
+
+  .st-header-title {
+    font-size: 0.82rem !important;
+  }
+
+  .st-bridge-telemetry {
+    display: none !important;
+  }
+
+  .st-line {
+    font-size: 0.78rem !important;
+    line-height: 1.32 !important;
+  }
+
+  .st-input-box {
+    padding: 0.24rem 0.42rem 0.24rem 0.56rem !important;
+  }
+
+  .st-input-field {
+    height: 28px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .st-minimized-launcher {
+    top: 2.85rem !important;
+    bottom: auto !important;
+    right: 0.55rem !important;
+    padding: 0.28rem 0.6rem !important;
+    font-size: 0.62rem !important;
+  }
+
+  /* 2D Planets & Target Card Sized Cleanly for Phone Landscape */
+  .planet-image {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .planet-label {
+    font-size: 0.6rem !important;
+  }
+
+  .tar-info-card {
+    zoom: 0.72;
+  }
+
+  /* First Contact Cockpit Stage Fit */
+  .fc-windshield-stage {
+    top: 8.5vh !important;
+    bottom: 24.5vh !important;
+    left: 11vw !important;
+    right: 11vw !important;
+    gap: 0.16rem !important;
+  }
+
+  .fc-holo-header {
+    padding: 0.18rem 0.65rem !important;
+    zoom: 0.84;
+  }
+
+  .fc-step-progress {
+    zoom: 0.82;
+  }
+
+  .fc-holo-deck {
+    padding: 0.42rem 0.78rem !important;
+  }
+
+  .fc-scene-viewport {
+    font-size: 0.84rem;
+  }
+
+  .fc-nav-footer {
+    padding: 0.18rem 0.15rem 0.08rem !important;
+    zoom: 0.86;
+  }
+}

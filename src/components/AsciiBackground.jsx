@@ -1,86 +1,91 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+
+const ASCII_CHARS = '01+-*/#@&%$ABCDEFGHIJKLMNOPQRSTUVWXYZ ';
+
+const generateAsciiRow = (width) => {
+  let row = '';
+  for (let i = 0; i < width; i += 1) {
+    row += ASCII_CHARS[Math.floor(Math.random() * ASCII_CHARS.length)];
+  }
+  return row;
+};
 
 const AsciiBackground = () => {
-  const [asciiGrid, setAsciiGrid] = useState([]);
-
-  // Function to generate a random ASCII character
-  const getRandomAsciiChar = () => {
-    // Ensuring chars include space for a less dense look as well
-    const chars = '01+-*/#@&%$ABCDEFGHIJKLMNOPQRSTUVWXYZ '; // Added space at the end
-    return chars[Math.floor(Math.random() * chars.length)];
-  };
-
-  // Function to generate a row of ASCII characters
-  const generateAsciiRow = (width) => {
-    let row = '';
-    for (let i = 0; i < width; i++) {
-      row += getRandomAsciiChar();
-    }
-    return row;
-  };
+  const containerRef = useRef(null);
+  const rowsRef = useRef([]);
+  const colsRef = useRef(120);
+  const [gridText, setGridText] = useState('');
 
   useEffect(() => {
-    const updateGrid = () => {
-      // Get the actual computed style from the rendered element
-      const element = document.querySelector('.ascii-background');
-      let charWidth = 10; // Default fallback
-      let charHeight = 20; // Default fallback
+    const computeDimensions = () => {
+      const el = containerRef.current;
+      let charWidth = 8.4;
+      let charHeight = 14;
 
-      if (element) {
-        const computedStyle = getComputedStyle(element);
-        const fontSize = parseFloat(computedStyle.fontSize);
-        const lineHeight = parseFloat(computedStyle.lineHeight); // This will be 'normal' or a pixel value
-
-        charWidth = fontSize * 0.6; // Approximation for monospace font width
-        // If line-height is 'normal', it computes to a factor of font-size (e.g., 1.2 * font-size)
-        // For our tight grid, we usually force line-height: 1 in CSS, so it's just fontSize
+      if (el) {
+        const computed = getComputedStyle(el);
+        const fontSize = parseFloat(computed.fontSize) || 14;
+        const lineHeight = parseFloat(computed.lineHeight);
+        charWidth = fontSize * 0.6;
         charHeight = lineHeight > 0 ? lineHeight : fontSize;
       }
 
-      const visibleWidth = window.innerWidth;
-      const visibleHeight = window.innerHeight;
+      const numCols = Math.ceil(window.innerWidth / charWidth) + 12;
+      const numRows = Math.ceil(window.innerHeight / charHeight) + 12;
+      colsRef.current = numCols;
 
-      // Add a generous buffer to ensure full coverage
-      const numCols = Math.ceil(visibleWidth / charWidth) + 15; // Add extra columns
-      const numRows = Math.ceil(visibleHeight / charHeight) + 15; // Add extra rows
-
-      const newGrid = [];
-      for (let r = 0; r < numRows; r++) {
-        newGrid.push(generateAsciiRow(numCols));
+      const nextRows = new Array(numRows);
+      for (let r = 0; r < numRows; r += 1) {
+        nextRows[r] = generateAsciiRow(numCols);
       }
-      setAsciiGrid(newGrid);
+      rowsRef.current = nextRows;
+      setGridText(nextRows.join('\n'));
     };
 
-// ... also update the setInterval part where numColsCurrent is calculated ...
-// ... rest of AsciiBackground.jsx ...
+    computeDimensions();
+    window.addEventListener('resize', computeDimensions);
 
-    updateGrid(); // Initial grid generation
+    const isSuspended = () =>
+      document.hidden || document.documentElement?.dataset?.sokkaHomeSuspended === '1';
 
-    // Update grid on window resize to ensure it covers the screen
-    window.addEventListener('resize', updateGrid);
+    let interval = 0;
+    const startLoop = () => {
+      if (interval || isSuspended()) return;
+      interval = window.setInterval(() => {
+        if (isSuspended() || rowsRef.current.length === 0) return;
+        const nextRows = rowsRef.current.slice(1);
+        nextRows.push(generateAsciiRow(colsRef.current));
+        rowsRef.current = nextRows;
+        setGridText(nextRows.join('\n'));
+      }, 220);
+    };
 
-    // Animation loop for flowing effect
-    const interval = setInterval(() => {
-      setAsciiGrid(prevGrid => {
-        if (!prevGrid || prevGrid.length === 0) return []; // Handle empty grid case
+    const syncVisibility = () => {
+      if (isSuspended()) {
+        if (interval) {
+          window.clearInterval(interval);
+          interval = 0;
+        }
+      } else {
+        startLoop();
+      }
+    };
 
-        const numColsCurrent = Math.ceil(window.innerWidth / (parseFloat(getComputedStyle(document.querySelector('.ascii-background'))?.fontSize || '14') * 0.6)) + 5; // Re-calculate based on current width and font-size
-        const newRow = generateAsciiRow(numColsCurrent);
-        return [...prevGrid.slice(1), newRow]; // Shift rows up and add a new one at the bottom
-      });
-    }, 200); // Slightly faster interval for smoother flow (was 200)
+    startLoop();
+    document.addEventListener('visibilitychange', syncVisibility);
+    window.addEventListener('sokka:visibility-change', syncVisibility);
 
     return () => {
-      clearInterval(interval);
-      window.removeEventListener('resize', updateGrid);
+      if (interval) window.clearInterval(interval);
+      window.removeEventListener('resize', computeDimensions);
+      document.removeEventListener('visibilitychange', syncVisibility);
+      window.removeEventListener('sokka:visibility-change', syncVisibility);
     };
-  }, []); // Empty dependency array means this runs once on mount
+  }, []);
 
   return (
-    <div className="ascii-background">
-      {asciiGrid.map((row, rowIndex) => (
-        <pre key={rowIndex}>{row}</pre> // <pre> preserves whitespace and monospace font
-      ))}
+    <div ref={containerRef} className="ascii-background">
+      <pre>{gridText}</pre>
     </div>
   );
 };

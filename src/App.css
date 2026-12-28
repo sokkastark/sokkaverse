@@ -271,48 +271,50 @@ body {
 
 /* Spaceship Container Styling */
 .spaceship-container {
-  position: absolute; /* changed from fixed */
+  position: fixed;
   left: 0;
   top: 0;
-  z-index: 10;
+  z-index: 12;
   cursor: pointer;
-  width: 30px;
-  height: auto;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+.spaceship-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 11;
+  pointer-events: none;
+  image-rendering: pixelated;
 }
 
 /* Spaceship Image Styling */
 .spaceship-image {
-  width: 30px;
-  height: auto;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
   image-rendering: pixelated;
-  transform-origin: center center; /* Ensure rotation happens around center. */
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.45));
 }
 
-
-/* Fire Effect Styling */
-.fire-effect1 {
+.spaceship-thruster {
   position: absolute;
-  top: 80%; /* Position it below the spaceship image */
-  left: 10%;
-  rotate: 180deg;
-  transform: translateX(-50%);
-  font-size: 0.5rem;
-  pointer-events: none; /* Crucial: allows clicks to pass through */
-  color: orange;
-  text-shadow: 0 0 10px orange;
-}
-
-/* Fire Effect Styling */
-.fire-effect2 {
-  position: absolute;
-  top: 80%; /* Position it below the spaceship image */
+  top: 28px;
   left: 50%;
-  rotate: 180deg;
   transform: translateX(-50%);
-  font-size: 0.5rem;
-  pointer-events: none; /* Crucial: allows clicks to pass through */
-  color: orange;
-  text-shadow: 0 0 10px orange;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9));
 }
 
 /* ========================================================== */

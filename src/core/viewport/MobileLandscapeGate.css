@@ -1,0 +1,185 @@
+/* Sci-Fi Desktop Notice & Landscape Rotation Gate for Mobile Devices */
+.mlg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at 50% 40%, #071934 0%, #020815 58%, #000208 100%);
+  color: #e6f6ff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.mlg-backdrop--rotate {
+  background: rgba(2, 6, 16, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+.mlg-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 88%);
+}
+
+.mlg-card {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 1.75rem 1.5rem 1.45rem;
+  border: 1px solid rgba(56, 226, 255, 0.52);
+  background: linear-gradient(165deg, rgba(8, 28, 58, 0.88) 0%, rgba(3, 12, 28, 0.94) 100%);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82), 0 0 28px rgba(0, 217, 255, 0.2), inset 0 0 28px rgba(0, 217, 255, 0.08);
+  text-align: center;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+
+.mlg-card--compact {
+  width: min(400px, 100%);
+}
+
+.mlg-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #22d3ee;
+  border-style: solid;
+  pointer-events: none;
+}
+.mlg-bracket--tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.mlg-bracket--tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.mlg-bracket--bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.mlg-bracket--br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+.mlg-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: #67e8f9;
+  margin-bottom: 0.85rem;
+}
+
+.mlg-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+}
+
+.mlg-title {
+  margin: 0 0 0.9rem;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f0faff;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+}
+
+.mlg-title--sm {
+  font-size: 1.05rem;
+}
+
+.mlg-copy {
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(203, 232, 255, 0.88);
+}
+
+.mlg-question {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #bae6fd;
+}
+
+.mlg-question strong {
+  color: #67e8f9;
+}
+
+.mlg-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.mlg-btn-primary,
+.mlg-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.35rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.mlg-btn-primary {
+  border: 1px solid #67e8f9;
+  background: linear-gradient(125deg, rgba(14, 116, 214, 0.92), rgba(6, 182, 212, 0.88));
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(0, 217, 255, 0.42);
+}
+
+.mlg-btn-secondary {
+  border: 1px solid rgba(103, 232, 249, 0.65);
+  background: rgba(8, 34, 68, 0.85);
+  color: #cffafe;
+}
+
+.mlg-btn-primary:active,
+.mlg-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.mlg-footnote {
+  font-family: 'Courier New', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: rgba(125, 211, 252, 0.65);
+}
+
+.mlg-rotate-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.mlg-phone-outline {
+  width: 28px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 6px;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+  animation: mlg-tilt-landscape 2.2s ease-in-out infinite;
+}
+
+.mlg-phone-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: rgba(34, 211, 238, 0.16);
+}
+
+@keyframes mlg-tilt-landscape {
+  0%, 20% { transform: rotate(0deg); }
+  55%, 85% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}

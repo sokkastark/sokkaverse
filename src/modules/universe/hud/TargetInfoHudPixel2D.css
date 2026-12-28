@@ -1,0 +1,136 @@
+/* ==========================================================================
+   2D View Only — 16-bit Pixel-Art Planet Target Lock & Compact Target Card
+   Scoped under .tar-layer.is-pixel-2d so 3D View remains untouched.
+   ========================================================================== */
+
+.tar-layer.is-pixel-2d .tar-lock-banner {
+  top: -18px;
+  border-radius: 0;
+  clip-path: none;
+  padding: 2px 7px;
+  background: #071333;
+  border: 2px solid #22d3ee;
+  box-shadow: 2px 2px 0 #020512;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.44rem;
+  letter-spacing: 0.08em;
+  color: #67e8f9;
+}
+
+.tar-layer.is-pixel-2d .tar-lock-banner i {
+  border-radius: 0;
+  width: 5px;
+  height: 5px;
+  background: #22d3ee;
+}
+
+.tar-info-card.is-pixel-2d {
+  width: 248px;
+  padding: 0.56rem 0.68rem 0.62rem;
+  border-radius: 0;
+  backdrop-filter: none;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+  background:
+    radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, #1b2868 0%, #0b1642 42%, #050c28 100%);
+  background-size: 10px 10px, 100% 100%;
+  box-shadow:
+    inset 0 0 0 2px #00e5ff,
+    inset 0 4px 0 rgba(165, 243, 252, 0.22),
+    inset 0 -3px 0 rgba(12, 74, 110, 0.85),
+    4px 4px 0 #020512,
+    0 12px 24px rgba(0, 0, 0, 0.65);
+  font-family: 'Courier New', Consolas, monospace;
+}
+
+.tar-info-card.is-pixel-2d .tar-card-pip {
+  top: 0;
+  width: 44px;
+  height: 4px;
+  background: linear-gradient(90deg, #ea580c 0%, #fef08a 50%, #ea580c 100%);
+  border-bottom: 1px solid #7c2d12;
+}
+
+.tar-info-card.is-pixel-2d .tar-card-header {
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.34rem;
+  border-bottom: 2px solid rgba(34, 211, 238, 0.45);
+}
+
+.tar-info-card.is-pixel-2d .tar-lock-chip {
+  font-family: 'Courier New', monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #67e8f9;
+}
+
+.tar-info-card.is-pixel-2d .tar-lock-chip i {
+  border-radius: 0;
+  width: 6px;
+  height: 6px;
+  background: #22d3ee;
+}
+
+.tar-info-card.is-pixel-2d .tar-sector-id {
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.tar-info-card.is-pixel-2d .tar-planet-name {
+  margin: 0 0 0.52rem;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #020512;
+}
+
+.tar-info-card.is-pixel-2d .tar-actions {
+  gap: 0.42rem;
+}
+
+.tar-info-card.is-pixel-2d .tar-btn {
+  height: 27px;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.44rem;
+  letter-spacing: 0.04em;
+}
+
+.tar-info-card.is-pixel-2d .tar-btn--engage {
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+  box-shadow: inset 0 0 0 2px #67e8f9, inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #020512;
+}
+
+.tar-info-card.is-pixel-2d .tar-btn--engage:hover:not(:disabled) {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: inset 0 0 0 2px #ffffff, 0 0 12px rgba(0, 229, 255, 0.7);
+}
+
+.tar-info-card.is-pixel-2d .tar-btn--unlock {
+  background: linear-gradient(180deg, #172554 0%, #091334 100%);
+  box-shadow: inset 0 0 0 2px #3b82f6;
+  color: #cbd5e1;
+}
+
+.tar-info-card.is-pixel-2d .tar-btn--unlock:hover {
+  box-shadow: inset 0 0 0 2px #67e8f9;
+  color: #ffffff;
+}

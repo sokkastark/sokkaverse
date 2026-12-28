@@ -69,29 +69,60 @@ const ParticleEffect = () => {
       }
     }
 
-    // Animation loop
-    function animate() {
-      requestAnimationFrame(animate);
-      ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear entire canvas
+    let rafId = 0;
+    let active = true;
 
-      particles.forEach(particle => {
-        particle.update();
-      });
+    const isSuspended = () =>
+      document.hidden || document.documentElement?.dataset?.sokkaHomeSuspended === '1';
+
+    // Animation loop (cancelled cleanly on unmount or visibility/route suspension)
+    function animate() {
+      if (!active || isSuspended()) {
+        rafId = 0;
+        return;
+      }
+      rafId = window.requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        particles[i].update();
+      }
     }
 
-    // Handle resize
-    const handleResize = () => {
-      init(); // Re-initialize particles and resize canvas on window resize
+    const syncLoop = () => {
+      if (!active) return;
+      if (isSuspended()) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        animate();
+      }
     };
 
-    init(); // Initial setup
-    animate(); // Start animation loop
+    // Handle resize cleanly without spawning duplicate RAF loops
+    const handleResize = () => {
+      if (!active) return;
+      init();
+    };
+
+    init();
+    syncLoop();
 
     window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', syncLoop);
+    window.addEventListener('sokka:visibility-change', syncLoop);
 
     // Cleanup on component unmount
     return () => {
+      active = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', syncLoop);
+      window.removeEventListener('sokka:visibility-change', syncLoop);
     };
   }, []); // Empty dependency array means this effect runs once on mount
 
